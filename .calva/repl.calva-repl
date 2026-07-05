@@ -1,0 +1,43 @@
+(when-let [requires (resolve 'clojure.main/repl-requires)] (clojure.core/apply clojure.core/require @requires))
+clj꞉user꞉> 
+(println "hello")
+
+; Results are configured to appear in the Output Terminal.
+; To reveal the output, use the command:
+; > Calva: Show/Open the result output destination
+clj꞉user꞉> 
+hello
+; Syntax error compiling at (core.clj:0:0).
+; Unable to resolve symbol: hello in this context
+clj꞉core꞉> 
+(println "hello")
+clj꞉core꞉> 
+"hello"
+clj꞉core꞉> 
+(println "hello")
+clj꞉core꞉> 
+(+ 1 1)
+clj꞉core꞉> 
+(let [server-socket (new ServerSocket 8080)]
+  (while true
+    (let [socket (.accept server-socket)
+          in (.getInputStream socket)
+          out (.getOutputStream socket)])))
+; Syntax error (IllegalArgumentException) compiling new at (core.clj:3:21).
+; Unable to resolve classname: ServerSocket
+clj꞉core꞉> 
+(defn- main
+  (let [hoge 1]
+    (+ hoge 2)))
+; Syntax error macroexpanding clojure.core/defn- at (core.clj:10:1).
+; let - failed: vector? at: [:fn-tail :arity-n :bodies :params] spec: :clojure.core.specs.alpha/param-list
+; (let [hoge 1] (+ hoge 2)) - failed: vector? at: [:fn-tail :arity-1 :params] spec: :clojure.core.specs.alpha/param-list
+clj꞉core꞉> 
+(defn- main []
+  (let [hoge 1]
+    (+ hoge 2)))
+clj꞉core꞉> 
+(defn -main []
+  (let [hoge 1]
+    (+ hoge 2)))
+clj꞉core꞉> 
